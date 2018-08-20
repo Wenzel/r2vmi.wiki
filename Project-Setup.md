@@ -1,9 +1,9 @@
 # Requirements
 - `Xen >= 4.6`
+- `pkgconfig`
 - `Windows 7` VM in `Libvirt`
 - [`LibVMI`](https://github.com/libvmi/libvmi)
 - [`radare2`](https://github.com/radare/radare2)
-- `pkg-config`
 
 # Installation
 ## Xen hypervisor
@@ -14,6 +14,12 @@
 $ sudo apt-get install xen-system-amd64
 ~~~
 
+You can install `pkgconfig` too:
+
+~~~
+$ sudo apt-get install pkg-config
+~~~
+
 ## Windows 7 VM
 
 `r2vmi` has been tested on `Windows 7` installed from this [Packer template](https://github.com/KVM-VMI/nitro/blob/master/tests/vm_templates/windows_7_x64.json)
@@ -22,7 +28,7 @@ Import the image in `Libvirt`
 
 ## LibVMI
 
-1. Compile and install `LibVMI` system-wide, enabling the support for Xen explicitely (to be sure)
+1. Compile and install `LibVMI`, explicitely enabling the support for Xen (to be sure)
 ~~~
 $ cd libvmi
 $ ./configure --enable-xen
@@ -45,4 +51,35 @@ $ sudo venv/bin/python rekall_offset_finder.py <vm_name>
 ~~~
 $ ./examples/vmi-process-list <vm_name>
 ...
+~~~
+
+## Radare2
+
+Installation guide is available on the project's [`README`](https://github.com/radare/radare2)
+
+## r2vmi plugins
+
+To install the plugins, simply run:
+~~~
+$ make
+$ make install
+~~~
+
+Note: If `pkgconfig` cannot locate `r2` `.pc` modules, you need to set the following environment variables:
+~~~
+export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+~~~
+
+They will be copied to the output of `r2 -HUSER_PLUGINS` (`$HOME/.config/radare2/plugins`)
+
+Checking:
+~~~
+$ r2 -L | grep vmi
+rwd  vmi      VMI IO plugin for r2 vmi://[vm_name]:[pid] (LGPL)
+~~~
+
+Note: If the plugins doesn't appear, it might be due to a loading error.
+To display them, use:
+~~~
+R_DEBUG=yes r2 -L
 ~~~
