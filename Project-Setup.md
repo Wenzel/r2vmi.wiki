@@ -78,7 +78,9 @@ $ r2 -L | grep vmi
 rwd  vmi      VMI IO plugin for r2 vmi://[vm_name]:[pid] (LGPL)
 ~~~
 
-Note: If the plugins doesn't appear, it might be due to a loading error.
+**Congratulations**, you are ready to use r2vmi !
+
+Note: If the plugins don't appear, it might be due to a loading error.
 To display them, use:
 ~~~
 R_DEBUG=yes r2 -L
