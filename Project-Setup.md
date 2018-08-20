@@ -47,7 +47,7 @@ $ sudo venv/bin/python rekall_offset_finder.py <vm_name>
     - `/etc/libvmi.conf`
     - `$HOME/etc/libvmi.conf`
     - `$PWD/libvmi.conf`
-6. Check the `LibVMI` configuration with the `exmaples/vmi-process-list` program:
+6. Check the `LibVMI` configuration with the `exmaples/vmi-process-list` test:
 ~~~
 $ ./examples/vmi-process-list <vm_name>
 ...
