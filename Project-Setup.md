@@ -66,11 +66,6 @@ $ make
 $ make install
 ~~~
 
-_Note: If `pkgconfig` cannot locate `r2` `.pc` modules, you need to set the following environment variables:_
-~~~
-export PKG_CONFIG_PATH=/usr/lib/pkgconfig
-~~~
-
 They will be copied to the output of `r2 -HUSER_PLUGINS` (`$HOME/.config/radare2/plugins`)
 
 Checking:
@@ -81,7 +76,12 @@ rwd  vmi      VMI IO plugin for r2 vmi://[vm_name]:[pid] (LGPL)
 
 **Congratulations**, you are ready to use r2vmi !
 
-_Note: If the plugins don't appear, it might be due to a loading error.
+_Note 1: If `pkgconfig` cannot locate `r2` `.pc` modules, you need to set the following environment variables:_
+~~~
+export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+~~~
+
+_Note 2: If the plugins don't appear, it might be due to a loading error.
 To display them, use:_
 ~~~
 R_DEBUG=yes r2 -L
