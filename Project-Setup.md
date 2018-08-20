@@ -23,8 +23,9 @@ $ sudo apt-get install pkg-config
 ## Windows 7 VM
 
 `r2vmi` has been tested on `Windows 7` installed from this [Packer template](https://github.com/KVM-VMI/nitro/blob/master/tests/vm_templates/windows_7_x64.json)
+You can reuse the same ISO, and use your own flavor of Windows 7.
 
-Import the image in `Libvirt`
+Make sure to import the image in `Libvirt`.
 
 ## LibVMI
 
