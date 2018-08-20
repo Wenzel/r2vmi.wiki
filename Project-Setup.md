@@ -31,4 +31,18 @@ $ sudo make install
 $ sudo ldconfig
 ~~~
 
-2. go to [`libvmi/tools/windows-offset-finder`](https://github.com/libvmi/libvmi/tree/master/tools/windows-offset-finder) and install the required dependencies to use the [`rekall_offset_finder`](https://github.com/libvmi/libvmi/blob/master/tools/windows-offset-finder/rekall_offset_finder.py) script.
+2. Go to [`libvmi/tools/windows-offset-finder`](https://github.com/libvmi/libvmi/tree/master/tools/windows-offset-finder) and install the required dependencies to use the [`rekall_offset_finder`](https://github.com/libvmi/libvmi/blob/master/tools/windows-offset-finder/rekall_offset_finder.py) script.
+3. Start the `Windows 7` VM in `Libvirt`. Wait for the desktop.
+4. Run the `rekall-offset-finder` script:
+~~~
+$ sudo venv/bin/python rekall_offset_finder.py <vm_name>
+~~~
+5. A `LibVMI` config entry has been generated. Insert it into a config file, which will be searched at the following locations:
+    - `/etc/libvmi.conf`
+    - `$HOME/etc/libvmi.conf`
+    - `$PWD/libvmi.conf`
+6. Check the `LibVMI` configuration with the `exmaples/vmi-process-list` program:
+~~~
+$ ./examples/vmi-process-list <vm_name>
+...
+~~~
