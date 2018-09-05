@@ -1,9 +1,9 @@
 # Requirements
-- `Xen >= 4.6`
+- `Xen` >= `4.6`
 - `pkgconfig`
 - `Windows 7` VM in `Libvirt`
 - [`LibVMI`](https://github.com/libvmi/libvmi)
-- [`radare2`](https://github.com/radare/radare2) >= 2.9.0
+- [`radare2`](https://github.com/radare/radare2) >= `2.9.0`
 
 # Installation
 ## Xen hypervisor
