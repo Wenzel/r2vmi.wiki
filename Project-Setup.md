@@ -66,7 +66,7 @@ $ make
 $ make install
 ~~~
 
-They will be copied to the output of `r2 -HUSER_PLUGINS` (`$HOME/.config/radare2/plugins`)
+They will be copied to the output of `r2 -HR2_USER_PLUGINS` (`$HOME/.config/radare2/plugins`)
 
 Checking:
 ~~~
